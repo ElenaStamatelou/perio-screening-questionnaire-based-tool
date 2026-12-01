@@ -18,7 +18,7 @@ import pandas as pd
 
 _RESEARCH_MODELS_DIR = (
     "/Users/elena/Library/CloudStorage/OneDrive/Perio_screening/"
-    "Questionnaire_validation/models")
+    "Questionnaire_validation/models_lasso")    # 30 Nov 2026: the LASSO-selected model
 
 
 def _latest_lr_bundle(models_dir=_RESEARCH_MODELS_DIR):
@@ -38,56 +38,53 @@ def _latest_lr_bundle(models_dir=_RESEARCH_MODELS_DIR):
 
 BUNDLE_PATH = os.environ.get('QV_BUNDLE_PATH') or _latest_lr_bundle()
 
-# The 'compact' engineered arm: symptom_count replaces the five yes/no symptom
-# items, age is linear (no age_over_39 / age_spline term — both were tried and
-# neither beat the linear term in nested CV; see benchmark.py's FEATURE_SETS).
-# If the shipped arm changes again, this list and to_model_row() below are the
-# two places that have to follow it — there is no bundle-driven auto-detection
-# here on purpose, so that a silent arm change cannot make this test silently
-# pass by comparing the wrong columns; it will instead fail loudly against
-# whatever bundle BUNDLE_PATH resolves to, which is the point of the test.
-FEATURES = ['symptom_count', 'Age', 'Sex', 'Smoking', 'Q2_own_teeth_gum_health']
+# 30 Nov 2026: the LASSO model on the 11 original items (no feature engineering). LASSO set the coefficients of
+# Q6, Q7 and Q8 to exactly 0, so model.js leaves them out and the tool does not ask them. The Python side below
+# fills them with deliberately extreme values: if they mattered, the two predictions would disagree.
+# If the shipped arm changes again, this list and to_model_row() below are the two places that have to follow it.
+FEATURES = ['Age', 'Sex', 'Smoking', 'Q1_gum_disease', 'Q2_own_teeth_gum_health', 'Q3_gum_treatment',
+            'Q4_loose_teeth', 'Q5_bone_loss', 'Q6_tooth_appearance', 'Q7_floss_use', 'Q8_mouthwash_use']
+NOT_ASKED = {'Q6_tooth_appearance': 1.0, 'Q7_floss_use': 7.0, 'Q8_mouthwash_use': 7.0}
 
 # Fixed test patients, in the JS-facing answer shape.
 PATIENTS = [
     dict(Age=25, Sex='female', Smoking=False,
          Q1_gum_disease=False, Q3_gum_treatment=False, Q4_loose_teeth=False,
-         Q5_bone_loss=False, Q6_tooth_appearance=False,
+         Q5_bone_loss=False,
          Q2_own_teeth_gum_health=1),
     dict(Age=70, Sex='male', Smoking=True,
          Q1_gum_disease=True, Q3_gum_treatment=True, Q4_loose_teeth=True,
-         Q5_bone_loss=True, Q6_tooth_appearance=True,
+         Q5_bone_loss=True,
          Q2_own_teeth_gum_health=5),
     dict(Age=39, Sex='male', Smoking=False,
          Q1_gum_disease=True, Q3_gum_treatment=False, Q4_loose_teeth=False,
-         Q5_bone_loss=True, Q6_tooth_appearance=False,
+         Q5_bone_loss=True,
          Q2_own_teeth_gum_health=3),
     dict(Age=40, Sex='female', Smoking=True,
          Q1_gum_disease=False, Q3_gum_treatment=True, Q4_loose_teeth=False,
-         Q5_bone_loss=False, Q6_tooth_appearance=True,
+         Q5_bone_loss=False,
          Q2_own_teeth_gum_health=2),
     dict(Age=18, Sex='male', Smoking=False,
          Q1_gum_disease=False, Q3_gum_treatment=False, Q4_loose_teeth=True,
-         Q5_bone_loss=False, Q6_tooth_appearance=False,
+         Q5_bone_loss=False,
          Q2_own_teeth_gum_health=4),
     dict(Age=90, Sex='female', Smoking=True,
          Q1_gum_disease=True, Q3_gum_treatment=True, Q4_loose_teeth=False,
-         Q5_bone_loss=True, Q6_tooth_appearance=True,
+         Q5_bone_loss=True,
          Q2_own_teeth_gum_health=5),
 ]
 
-SYMPTOM_KEYS = ['Q1_gum_disease', 'Q3_gum_treatment', 'Q4_loose_teeth',
-                'Q5_bone_loss', 'Q6_tooth_appearance']
+YES_NO = ['Q1_gum_disease', 'Q3_gum_treatment', 'Q4_loose_teeth', 'Q5_bone_loss']
 
 
 def to_model_row(patient):
-    symptom_count = sum(bool(patient[k]) for k in SYMPTOM_KEYS)
     return {
-        'symptom_count': symptom_count,
         'Age': patient['Age'],
         'Sex': 1.0 if patient['Sex'] == 'male' else 0.0,
         'Smoking': 1.0 if patient['Smoking'] else 0.0,
+        **{k: 1.0 if patient[k] else 0.0 for k in YES_NO},
         'Q2_own_teeth_gum_health': patient['Q2_own_teeth_gum_health'],
+        **NOT_ASKED,
     }
 
 
