@@ -1,5 +1,7 @@
 # Periodontitis risk screening — prototype
 
+**Live tool: <https://periodontitisscreening.nl>**
+
 A single static page: nine questions in, an estimated risk of severe
 periodontitis out. No backend — the logistic regression model runs entirely
 in the browser (`model.js`), so nothing typed into the form is sent or
@@ -57,6 +59,9 @@ to within 1e-15.
 1. Push this directory to a public GitHub repo.
 2. Repo Settings → Pages → Deploy from branch → `main`, root.
 3. The page is served at `https://<user>.github.io/<repo>/`.
+4. Custom domain: the `CNAME` file holds `periodontitisscreening.nl`. At the DNS
+   provider, the apex has the four GitHub Pages A records (185.199.108.153 to
+   185.199.111.153) and `www` is a CNAME to `elenastamatelou.github.io`.
 
 No GitHub Actions or build step needed — it's plain HTML/CSS/JS.
 
