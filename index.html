@@ -46,8 +46,6 @@
   .question:last-child { border-bottom: 0; margin-bottom: 0; }
   .q-label { display: block; font-size: .78rem; font-weight: 600; color: var(--blue); margin-bottom: .2rem; }
   .q-text { display: block; font-size: 1.05rem; font-weight: 500; margin-bottom: .7rem; }
-  .question.read-aloud .q-text::before { content: "\201C"; color: var(--muted); }
-  .question.read-aloud .q-text::after { content: "\201D"; color: var(--muted); }
   .options { display: flex; background: var(--seg); border-radius: 11px; padding: 2px; gap: 2px; }
   .seg-opt { position: relative; flex: 1; }
   .seg-opt input { position: absolute; opacity: 0; inset: 0; cursor: pointer; margin: 0; }
@@ -235,13 +233,13 @@
       no: 'No',
       yes: 'Yes',
       legendTeethGums: 'Oral health questionnaire',
-      q1: '1. Do you think you might have gum disease?',
-      q3: '2. Have you ever had treatment for gum disease such as scaling and ' +
+      q1: 'Do you think you might have gum disease?',
+      q3: 'Have you ever had treatment for gum disease such as scaling and ' +
         'root planing, sometimes called “deep cleaning”?',
-      q4: '3. Have you ever had any teeth become loose on their own, without an injury?',
-      q5: '4. Have you ever been told by a dental professional that you have ' +
+      q4: 'Have you ever had any teeth become loose on their own, without an injury?',
+      q5: 'Have you ever been told by a dental professional that you have ' +
         'lost bone around your teeth?',
-      q2: '5. Overall, how would you rate the health of your teeth and gums?',
+      q2: 'Overall, how would you rate the health of your teeth and gums?',
       q2Excellent: 'Excellent',
       q2VeryGood: 'Very good',
       q2Good: 'Good',
@@ -298,11 +296,11 @@
       no: 'Nee',
       yes: 'Ja',
       legendTeethGums: 'Mondgezondheidsvragenlijst',
-      q1: '1. Denkt u dat u een tandvleesaandoening heeft, ook wel gingivitis of parodontitis genoemd?',
-      q3: '2. Bent u wel eens voor een tandvleesaandoening behandeld, soms ook wel “diep schoonmaken” of “pocket behandeling” genoemd?',
-      q4: '3. Heeft u wel eens last van losstaande tanden gehad, zonder dat daar een ongeluk of trauma aan vooraf ging?',
-      q5: '4. Heeft een tandheelkundige specialist u wel eens verteld dat u botverlies heeft rondom uw tanden?',
-      q2: '5. Hoe zou u over het algemeen genomen de gezondheid van uw tanden en tandvlees beoordelen?',
+      q1: 'Denkt u dat u een tandvleesaandoening heeft, ook wel gingivitis of parodontitis genoemd?',
+      q3: 'Bent u wel eens voor een tandvleesaandoening behandeld, soms ook wel “diep schoonmaken” of “pocket behandeling” genoemd?',
+      q4: 'Heeft u wel eens last van losstaande tanden gehad, zonder dat daar een ongeluk of trauma aan vooraf ging?',
+      q5: 'Heeft een tandheelkundige specialist u wel eens verteld dat u botverlies heeft rondom uw tanden?',
+      q2: 'Hoe zou u over het algemeen genomen de gezondheid van uw tanden en tandvlees beoordelen?',
       q2Excellent: 'Uitstekend',
       q2VeryGood: 'Zeer goed',
       q2Good: 'Goed',
