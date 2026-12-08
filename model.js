@@ -5,7 +5,7 @@
  * Questionnaire_validation research repo (model.pkl + scaler.pkl +
  * metadata.json), full precision, by src/export_model_js.py.
  * Training cohorts: 0N, 1N (n=341, 56 events).
- * LASSO (L1) model: Q7_floss_use, Q8_mouthwash_use have a coefficient of exactly 0 and are left out (the tool does not ask them).
+ * LASSO (L1) model: Q7_floss_use, Q8_mouthwash_use have a coefficient of exactly 0 and are left out of the score (the tool still asks them, for completeness).
  * Predictor selection: lasso. Selected by calibrated_auc on pooled nested CV (cohorts ['0N', '1N'], severe_vs_nonsevere, engineering=yes): AUC 0.772, slope 1.13, O:E 1.00.
  * Do not hand-edit these numbers — re-export from the bundle if the shipped model changes.
  */

@@ -2,7 +2,7 @@
 
 **Live tool: <https://periodontitisscreening.nl>**
 
-A single static page: nine questions in, an estimated risk of severe
+A single static page: eleven questions in (flossing and mouthwash use are asked but carry no weight), an estimated risk of severe
 periodontitis out. No backend — the logistic regression model runs entirely
 in the browser (`model.js`), so nothing typed into the form is sent or
 stored anywhere. Anonymous page-visit counts (not form answers) are tracked

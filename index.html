@@ -55,6 +55,7 @@
     color: var(--blue); }
   .seg-opt input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 1px; }
   .q2 .seg-opt span { font-size: .85rem; }
+  .days-unit { display: block; font-size: .8rem; color: var(--muted); margin-top: .3rem; }
   .age-wrap { display: inline-flex; align-items: center; background: var(--seg); border-radius: 11px; padding: 0 .9rem 0 0; }
   .age-wrap input { width: 6rem; border: 0; background: transparent; font: inherit; font-size: 1.1rem; padding: .65rem .9rem;
     color: var(--text); outline: none; }
@@ -110,6 +111,8 @@
     h1 { font-size: 1.7rem; }
     .q2 .options { flex-wrap: wrap; }
     .q2 .seg-opt { flex: 1 1 30%; }
+    .days .options { flex-wrap: wrap; }
+    .days .seg-opt { flex: 1 1 22%; }
     .why-row { grid-template-columns: minmax(0, 1fr) 60px 6.4rem; gap: .45rem; font-size: .86rem; }
   }
 </style>
@@ -180,6 +183,18 @@
         <span class="q-text" data-i18n="q2"></span>
         <div class="options" role="radiogroup"><label class="seg-opt"><input type="radio" name="q2" value="1" required><span data-i18n="q2Excellent"></span></label><label class="seg-opt"><input type="radio" name="q2" value="2"><span data-i18n="q2VeryGood"></span></label><label class="seg-opt"><input type="radio" name="q2" value="3"><span data-i18n="q2Good"></span></label><label class="seg-opt"><input type="radio" name="q2" value="4"><span data-i18n="q2Fair"></span></label><label class="seg-opt"><input type="radio" name="q2" value="5"><span data-i18n="q2Poor"></span></label></div>
       </div>
+      <div class="question read-aloud days" data-name="q7">
+        <span class="q-label" data-i18n="labQ7"></span>
+        <span class="q-text" data-i18n="q7"></span>
+        <div class="options" role="radiogroup"><label class="seg-opt"><input type="radio" name="q7" value="0" required><span>0</span></label><label class="seg-opt"><input type="radio" name="q7" value="1"><span>1</span></label><label class="seg-opt"><input type="radio" name="q7" value="2"><span>2</span></label><label class="seg-opt"><input type="radio" name="q7" value="3"><span>3</span></label><label class="seg-opt"><input type="radio" name="q7" value="4"><span>4</span></label><label class="seg-opt"><input type="radio" name="q7" value="5"><span>5</span></label><label class="seg-opt"><input type="radio" name="q7" value="6"><span>6</span></label><label class="seg-opt"><input type="radio" name="q7" value="7"><span>7</span></label></div>
+        <span class="days-unit" data-i18n="daysUnit"></span>
+      </div>
+      <div class="question read-aloud days" data-name="q8">
+        <span class="q-label" data-i18n="labQ8"></span>
+        <span class="q-text" data-i18n="q8"></span>
+        <div class="options" role="radiogroup"><label class="seg-opt"><input type="radio" name="q8" value="0" required><span>0</span></label><label class="seg-opt"><input type="radio" name="q8" value="1"><span>1</span></label><label class="seg-opt"><input type="radio" name="q8" value="2"><span>2</span></label><label class="seg-opt"><input type="radio" name="q8" value="3"><span>3</span></label><label class="seg-opt"><input type="radio" name="q8" value="4"><span>4</span></label><label class="seg-opt"><input type="radio" name="q8" value="5"><span>5</span></label><label class="seg-opt"><input type="radio" name="q8" value="6"><span>6</span></label><label class="seg-opt"><input type="radio" name="q8" value="7"><span>7</span></label></div>
+        <span class="days-unit" data-i18n="daysUnit"></span>
+      </div>
     </fieldset>
   </form>
 
@@ -191,6 +206,7 @@
       <h2 data-i18n="whyTitle"></h2>
       <p class="why-intro" data-i18n="whyIntro"></p>
       <div id="why-rows"></div>
+      <p class="why-intro" data-i18n="whyNoWeight"></p>
     </div>
     <p class="always-caveat" data-i18n="alwaysCaveat"></p>
     <!-- One "About" dropdown instead of three (Elena, 19 Nov 2026) -->
@@ -221,6 +237,8 @@
       labAge: 'Age', labSex: 'Sex', labSmoking: 'Smoking',
       labQ1: 'Gum disease', labQ3: 'Gum treatment', labQ4: 'Loose teeth', labQ5: 'Bone loss',
       labQ6: 'Tooth appearance', labQ2: 'Self-rated oral health',
+      labQ7: 'Flossing', labQ8: 'Mouthwash use',
+      daysUnit: 'days in the last seven days',
       years: 'years',
       progress: (k, n) => `${k} of ${n} answered`,
       complete: 'All answered',
@@ -247,6 +265,10 @@
       q6: 'During the past three months, have you noticed a tooth that ' +
         'doesn’t look right?',
       q2: 'Overall, how would you rate the health of your teeth and gums?',
+      q7: 'Aside from brushing your teeth with a toothbrush, in the last seven days, how many days did you use ' +
+        'dental floss or any other device to clean between your teeth?',
+      q8: 'Aside from brushing your teeth with a toothbrush, in the last seven days, how many days did you use ' +
+        'mouthwash or other dental rinse product that you use to treat dental disease or dental problems?',
       q2Excellent: 'Excellent',
       q2VeryGood: 'Very good',
       q2Good: 'Good',
@@ -272,6 +294,7 @@
       whyTitle: 'Why this result?',
       whyIntro: 'The answers below raised (▲) or lowered (▼) the result:',
       whyItem: (name, yes) => `${name}: ${yes ? 'yes' : 'no'}`,
+      whyNoWeight: 'Flossing and mouthwash use are asked, but they do not change the result: the model gives them no weight.',
       itemNames: { Q1_gum_disease: 'Self-reported gum disease', Q3_gum_treatment: 'Self-reported gum treatment',
         Q4_loose_teeth: 'Perceived loose teeth', Q5_bone_loss: 'Perceived bone loss around the teeth',
         Q6_tooth_appearance: 'Concern about tooth appearance' },
@@ -287,6 +310,8 @@
       labAge: 'Leeftijd', labSex: 'Geslacht', labSmoking: 'Roken',
       labQ1: 'Tandvleesaandoening', labQ3: 'Tandvleesbehandeling', labQ4: 'Losstaande tanden', labQ5: 'Botverlies',
       labQ6: 'Uiterlijk van een tand', labQ2: 'Eigen beoordeling mondgezondheid',
+      labQ7: 'Flossen', labQ8: 'Mondspoeling',
+      daysUnit: 'dagen in de afgelopen zeven dagen',
       years: 'jaar',
       progress: (k, n) => `${k} van ${n} beantwoord`,
       complete: 'Alles beantwoord',
@@ -310,6 +335,10 @@
       q5: 'Heeft een tandheelkundige specialist u wel eens verteld dat u botverlies heeft rondom uw tanden?',
       q6: 'Heeft u de afgelopen drie maanden wel eens gemerkt dat een tand er niet goed uit zag?',
       q2: 'Hoe zou u over het algemeen genomen de gezondheid van uw tanden en tandvlees beoordelen?',
+      q7: 'Op hoeveel van de afgelopen zeven dagen heeft u, naast het poetsen met een tandenborstel, flosdraad of een ' +
+        'ander hulpmiddel gebruikt om tussen uw tanden schoon te maken?',
+      q8: 'Op hoeveel van de afgelopen zeven dagen heeft u, naast het poetsen met een tandenborstel, een mondspoeling ' +
+        'of ander spoelmiddel gebruikt tegen tandvleesaandoeningen of andere gebitsproblemen?',
       q2Excellent: 'Uitstekend',
       q2VeryGood: 'Zeer goed',
       q2Good: 'Goed',
@@ -335,6 +364,7 @@
       whyTitle: 'Waarom deze uitslag?',
       whyIntro: 'De antwoorden hieronder verhoogden (▲) of verlaagden (▼) de uitslag:',
       whyItem: (name, yes) => `${name}: ${yes ? 'ja' : 'nee'}`,
+      whyNoWeight: 'Flossen en mondspoelen worden wel gevraagd, maar veranderen de uitslag niet: het model kent ze geen gewicht toe.',
       itemNames: { Q1_gum_disease: 'Zelfgerapporteerde tandvleesaandoening', Q3_gum_treatment: 'Zelfgerapporteerde tandvleesbehandeling',
         Q4_loose_teeth: 'Ervaren losstaande tanden', Q5_bone_loss: 'Ervaren botverlies rondom de tanden',
         Q6_tooth_appearance: 'Zorgen over het uiterlijk van een tand' },
@@ -478,7 +508,7 @@
   }
 
   // Mockup: progress in the bottom bar; the button stays active and, with gaps, jumps to the first one
-  const NAMES = ['age', 'sex', 'smoking', 'q1', 'q3', 'q4', 'q5', 'q6', 'q2'];
+  const NAMES = ['age', 'sex', 'smoking', 'q1', 'q3', 'q4', 'q5', 'q6', 'q2', 'q7', 'q8'];
   function answered(name) {
     return name === 'age' ? ageValid() : !!form.querySelector(`input[name="${name}"]:checked`);
   }
@@ -518,6 +548,8 @@
       Q5_bone_loss: data.get('q5') === 'yes',
       Q6_tooth_appearance: data.get('q6') === 'yes',
       Q2_own_teeth_gum_health: Number(data.get('q2')),
+      Q7_floss_use: Number(data.get('q7')),        // asked for completeness; LASSO weight 0
+      Q8_mouthwash_use: Number(data.get('q8')),
     };
 
     const risk = predictSevereRisk(answers);
