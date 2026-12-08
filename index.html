@@ -170,6 +170,11 @@
         <span class="q-text" data-i18n="q5"></span>
         <div class="options" role="radiogroup"><label class="seg-opt"><input type="radio" name="q5" value="no" required><span data-i18n="no"></span></label><label class="seg-opt"><input type="radio" name="q5" value="yes"><span data-i18n="yes"></span></label></div>
       </div>
+      <div class="question read-aloud" data-name="q6">
+        <span class="q-label" data-i18n="labQ6"></span>
+        <span class="q-text" data-i18n="q6"></span>
+        <div class="options" role="radiogroup"><label class="seg-opt"><input type="radio" name="q6" value="no" required><span data-i18n="no"></span></label><label class="seg-opt"><input type="radio" name="q6" value="yes"><span data-i18n="yes"></span></label></div>
+      </div>
       <div class="question read-aloud q2" data-name="q2">
         <span class="q-label" data-i18n="labQ2"></span>
         <span class="q-text" data-i18n="q2"></span>
@@ -215,7 +220,7 @@
     en: {
       labAge: 'Age', labSex: 'Sex', labSmoking: 'Smoking',
       labQ1: 'Gum disease', labQ3: 'Gum treatment', labQ4: 'Loose teeth', labQ5: 'Bone loss',
-      labQ2: 'Self-rated oral health',
+      labQ6: 'Tooth appearance', labQ2: 'Self-rated oral health',
       years: 'years',
       progress: (k, n) => `${k} of ${n} answered`,
       complete: 'All answered',
@@ -239,6 +244,8 @@
       q4: 'Have you ever had any teeth become loose on their own, without an injury?',
       q5: 'Have you ever been told by a dental professional that you have ' +
         'lost bone around your teeth?',
+      q6: 'During the past three months, have you noticed a tooth that ' +
+        'doesn’t look right?',
       q2: 'Overall, how would you rate the health of your teeth and gums?',
       q2Excellent: 'Excellent',
       q2VeryGood: 'Very good',
@@ -266,7 +273,8 @@
       whyIntro: 'The answers below raised (▲) or lowered (▼) the result:',
       whyItem: (name, yes) => `${name}: ${yes ? 'yes' : 'no'}`,
       itemNames: { Q1_gum_disease: 'Self-reported gum disease', Q3_gum_treatment: 'Self-reported gum treatment',
-        Q4_loose_teeth: 'Perceived loose teeth', Q5_bone_loss: 'Perceived bone loss around the teeth' },
+        Q4_loose_teeth: 'Perceived loose teeth', Q5_bone_loss: 'Perceived bone loss around the teeth',
+        Q6_tooth_appearance: 'Concern about tooth appearance' },
       whyAge: (a) => `Age ${a}`,
       whySmokes: 'Smokes',
       whyNoSmoke: 'Does not smoke',
@@ -278,7 +286,7 @@
     nl: {
       labAge: 'Leeftijd', labSex: 'Geslacht', labSmoking: 'Roken',
       labQ1: 'Tandvleesaandoening', labQ3: 'Tandvleesbehandeling', labQ4: 'Losstaande tanden', labQ5: 'Botverlies',
-      labQ2: 'Eigen beoordeling mondgezondheid',
+      labQ6: 'Uiterlijk van een tand', labQ2: 'Eigen beoordeling mondgezondheid',
       years: 'jaar',
       progress: (k, n) => `${k} van ${n} beantwoord`,
       complete: 'Alles beantwoord',
@@ -300,6 +308,7 @@
       q3: 'Bent u wel eens voor een tandvleesaandoening behandeld, soms ook wel “diep schoonmaken” of “pocket behandeling” genoemd?',
       q4: 'Heeft u wel eens last van losstaande tanden gehad, zonder dat daar een ongeluk of trauma aan vooraf ging?',
       q5: 'Heeft een tandheelkundige specialist u wel eens verteld dat u botverlies heeft rondom uw tanden?',
+      q6: 'Heeft u de afgelopen drie maanden wel eens gemerkt dat een tand er niet goed uit zag?',
       q2: 'Hoe zou u over het algemeen genomen de gezondheid van uw tanden en tandvlees beoordelen?',
       q2Excellent: 'Uitstekend',
       q2VeryGood: 'Zeer goed',
@@ -327,7 +336,8 @@
       whyIntro: 'De antwoorden hieronder verhoogden (▲) of verlaagden (▼) de uitslag:',
       whyItem: (name, yes) => `${name}: ${yes ? 'ja' : 'nee'}`,
       itemNames: { Q1_gum_disease: 'Zelfgerapporteerde tandvleesaandoening', Q3_gum_treatment: 'Zelfgerapporteerde tandvleesbehandeling',
-        Q4_loose_teeth: 'Ervaren losstaande tanden', Q5_bone_loss: 'Ervaren botverlies rondom de tanden' },
+        Q4_loose_teeth: 'Ervaren losstaande tanden', Q5_bone_loss: 'Ervaren botverlies rondom de tanden',
+        Q6_tooth_appearance: 'Zorgen over het uiterlijk van een tand' },
       whyAge: (a) => `Leeftijd ${a}`,
       whySmokes: 'Rookt',
       whyNoSmoke: 'Rookt niet',
@@ -376,7 +386,7 @@
     const { values, inputs } = explainSevereRisk(answers);
     const scale = Math.max(1, ...Object.values(values).map(Math.abs));
     const q2Words = [null, t.q2Excellent, t.q2VeryGood, t.q2Good, t.q2Fair, t.q2Poor];
-    // One row per question the model uses (each yes/no question has its own coefficient), with the answer
+    // One row per symptom question (they add up to the awareness score's value), with the answer
     const label = {
       ...Object.fromEntries(Object.keys(t.itemNames).map((k) => [k, t.whyItem(t.itemNames[k], answers[k])])),
       Age: t.whyAge(answers.Age),
@@ -468,7 +478,7 @@
   }
 
   // Mockup: progress in the bottom bar; the button stays active and, with gaps, jumps to the first one
-  const NAMES = ['age', 'sex', 'smoking', 'q1', 'q3', 'q4', 'q5', 'q2'];
+  const NAMES = ['age', 'sex', 'smoking', 'q1', 'q3', 'q4', 'q5', 'q6', 'q2'];
   function answered(name) {
     return name === 'age' ? ageValid() : !!form.querySelector(`input[name="${name}"]:checked`);
   }
@@ -506,6 +516,7 @@
       Q3_gum_treatment: data.get('q3') === 'yes',
       Q4_loose_teeth: data.get('q4') === 'yes',
       Q5_bone_loss: data.get('q5') === 'yes',
+      Q6_tooth_appearance: data.get('q6') === 'yes',
       Q2_own_teeth_gum_health: Number(data.get('q2')),
     };
 
